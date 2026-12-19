@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpsDesk — Business Support Triage</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div><strong>OpsDesk</strong><span class="sub">Business support workspace</span></div><a href="/docs" target="_blank" rel="noopener">API reference ↗</a></header>
+<main>
+<section class="intro"><div><h1>Support tickets</h1><p>Classify incoming requests, confirm the suggested category and track resolution.</p></div><span class="chip">Local portfolio demo</span></section>
+<section class="stats" aria-label="Ticket metrics"><article><span>Open tickets (loaded)</span><b id="openCount">—</b></article><article><span>Resolved (loaded)</span><b id="resolvedCount">—</b></article><article><span>Total loaded</span><b id="totalCount">—</b></article></section>
+<div class="layout">
+<section class="panel"><h2>New ticket</h2><form id="ticketForm"><label for="title">Title</label><input id="title" maxlength="100" minlength="3" required placeholder="e.g., Merchant login issue">
+<label for="description">Description</label><textarea id="description" minlength="8" maxlength="1000" required rows="5" placeholder="Describe the business support request. Use synthetic data only."></textarea>
+<button id="suggest" type="button" class="secondary">Suggest category with local model</button>
+<p id="suggestion" class="hint" aria-live="polite">The experimental classifier provides a suggestion. A human must confirm or change it.</p>
+<label for="category">Confirmed category</label><select id="category" required><option value="">Choose a category</option><option value="website">Website</option><option value="delivery">Delivery</option><option value="account">Account</option><option value="other">Other</option></select>
+<button type="submit">Create ticket</button><p id="message" role="status" class="hint"></p></form></section>
+<section class="panel"><div class="listhead"><h2>Ticket queue</h2><label for="filter" class="sr-only">Filter by status</label><select id="filter"><option value="all">All statuses</option><option value="open">Open</option><option value="resolved">Resolved</option></select></div><p id="listMessage" role="status" class="hint"></p><div id="tickets" class="queue"></div></section>
+</div>
+</main>
+<script src="/static/app.js" defer></script>
+</body></html>
